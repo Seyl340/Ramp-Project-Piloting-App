@@ -1,0 +1,45 @@
+name: athletech
+description: Application de contrôle pour rampe de boccia
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_blue_plus: ^1.31.15
+  cupertino_icons: ^1.0.6
+  permission_handler: ^11.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#1A237E"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  remove_alpha_ios: true
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/
+    - assets/icon/
+
+  fonts:
+    - family: Red Hat Display
+      fonts:
+        - asset: assets/fonts/static/RedHatDisplay-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/static/RedHatDisplay-Medium.ttf
+          weight: 500

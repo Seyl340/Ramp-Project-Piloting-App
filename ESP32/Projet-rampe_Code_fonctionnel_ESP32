@@ -1,0 +1,33 @@
+from machine import Pin, PWM
+import time
+
+# Définition des broches
+Mot = PWM(Pin(9))   # PWM moteur sur GPIO9
+Mot.freq(1000)      # Fréquence PWM à 1 kHz
+sens = Pin(10, Pin.OUT)  # Sens moteur
+
+# Rotation sens trigo
+def rotation_trigo():
+    sens.value(0)  # Sens trigo
+    Mot.duty_u16(65535)  # Puissance max (65535 = 100%)
+
+# Rotation sens anti-trigo
+def rotation_inv_trigo():
+    sens.value(1)  # Sens anti-trigo
+    Mot.duty_u16(65535)  # Puissance max
+
+# Arrêt moteur
+def stop_moteur():
+    Mot.duty_u16(0)  # Arrêt du moteur
+
+while True:
+    rotation_trigo()
+    time.sleep(1)  # Tourne 1 seconde
+    stop_moteur()
+    time.sleep(1)  # Pause 1 seconde
+
+    rotation_inv_trigo()
+    time.sleep(1)  # Tourne dans l'autre sens
+    stop_moteur()
+    time.sleep(1)
+
